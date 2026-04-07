@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Bank Management System</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-danger shadow sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <i class="bi bi-heart-pulse-fill"></i> Blood Bank System
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#donor-form">Register Donor</a></li>
+          <li class="nav-item"><a class="nav-link" href="#inventory">Inventory</a></li>
+          <li class="nav-item"><a class="nav-link" href="#search">Search</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-section text-white text-center d-flex align-items-center">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Blood Bank Management System</h1>
+      <p class="lead">Save lives through smart blood donation management.</p>
+      <a href="#donor-form" class="btn btn-light btn-lg mt-2">Register Donor</a>
+    </div>
+  </section>
+
+  <div class="container py-5">
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="mb-5">
+      <h2 class="section-title mb-4">Dashboard</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card dashboard-card shadow-sm border-0">
+            <div class="card-body text-center">
+              <i class="bi bi-people-fill fs-1 text-danger"></i>
+              <h4 class="mt-3">Total Donors</h4>
+              <h2 id="totalDonors">0</h2>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card dashboard-card shadow-sm border-0">
+            <div class="card-body text-center">
+              <i class="bi bi-droplet-fill fs-1 text-danger"></i>
+              <h4 class="mt-3">Total Blood Units</h4>
+              <h2 id="totalUnits">0</h2>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card dashboard-card shadow-sm border-0">
+            <div class="card-body text-center">
+              <i class="bi bi-search-heart-fill fs-1 text-danger"></i>
+              <h4 class="mt-3">Available Types</h4>
+              <h2 id="availableTypes">0</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donor Registration -->
+    <section id="donor-form" class="mb-5">
+      <h2 class="section-title mb-4">Donor Registration</h2>
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <form id="registerForm" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="name" class="form-control" placeholder="Enter donor name" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Age</label>
+              <input type="number" id="age" class="form-control" placeholder="Age" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Blood Type</label>
+              <select id="bloodType" class="form-select" required>
+                <option value="">Select</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Contact Number</label>
+              <input type="text" id="contact" class="form-control" placeholder="09xxxxxxxxx" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Address</label>
+              <input type="text" id="address" class="form-control" placeholder="Enter address" required>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-danger px-4">
+                <i class="bi bi-person-plus-fill"></i> Add Donor
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Donor Table -->
+      <div class="card shadow-sm border-0 mt-4">
+        <div class="card-body">
+          <h5 class="mb-3">Registered Donors</h5>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead class="table-danger">
+                <tr>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Blood Type</th>
+                  <th>Contact</th>
+                  <th>Address</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="donorTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blood Inventory -->
+    <section id="inventory" class="mb-5">
+      <h2 class="section-title mb-4">Blood Inventory</h2>
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <form id="inventoryForm" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Blood Type</label>
+              <select id="inventoryBloodType" class="form-select" required>
+                <option value="">Select Blood Type</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Units Available</label>
+              <input type="number" id="units" class="form-control" placeholder="Enter units" required>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-danger px-4">
+                <i class="bi bi-plus-circle-fill"></i> Add Inventory
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0 mt-4">
+        <div class="card-body">
+          <h5 class="mb-3">Blood Stock List</h5>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead class="table-danger">
+                <tr>
+                  <th>Blood Type</th>
+                  <th>Units</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search -->
+    <section id="search" class="mb-5">
+      <h2 class="section-title mb-4">Search Blood Availability</h2>
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-8">
+              <label class="form-label">Search Blood Type</label>
+              <select id="searchBloodType" class="form-select">
+                <option value="">Select Blood Type</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <button class="btn btn-danger w-100" onclick="searchBlood()">
+                <i class="bi bi-search"></i> Search
+              </button>
+            </div>
+          </div>
+          <div id="searchResult" class="mt-4"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">© 2026 Blood Bank Management System</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
